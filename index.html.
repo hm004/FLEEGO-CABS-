@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fleego Driver App</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f8f9fa; margin: 20px; }
+    .container { max-width: 400px; margin: auto; }
+    h1 { text-align: center; }
+    input, select, button { width: 100%; padding: 10px; margin: 8px 0; }
+    .card { padding: 15px; border: 1px solid #ccc; border-radius: 10px; background: white; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Driver Daily Entry</h1>
+
+    <!-- Driver Login -->
+    <div class="card">
+      <label>Driver Name:</label>
+      <input type="text" id="driverName" placeholder="Enter your name">
+
+      <button onclick="login()">Login</button>
+      <button onclick="logout()">Logout</button>
+    </div>
+
+    <!-- Record Daily Data -->
+    <div class="card">
+      <label>Date:</label>
+      <input type="date" id="date">
+
+      <label>Trips (from Uber summary):</label>
+      <input type="number" id="trips">
+
+      <label>Earnings (₹):</label>
+      <input type="number" id="earnings">
+
+      <label>Upload Uber Summary Screenshot:</label>
+      <input type="file" id="uberScreenshot">
+
+      <label>Upload Rent Paid Screenshot:</label>
+      <input type="file" id="rentScreenshot">
+
+      <button onclick="submitEntry()">Submit Entry</button>
+    </div>
+  </div>
+
+  <script>
+    let loginTime = null;
+    let logoutTime = null;
+
+    function login() {
+      loginTime = new Date();
+      alert("Login recorded at: " + loginTime.toLocaleTimeString());
+    }
+
+    function logout() {
+      logoutTime = new Date();
+      alert("Logout recorded at: " + logoutTime.toLocaleTimeString());
+    }
+
+    function submitEntry() {
+      const name = document.getElementById('driverName').value;
+      const date = document.getElementById('date').value;
+      const trips = document.getElementById('trips').value;
+      const earnings = document.getElementById('earnings').value;
+
+      alert(
+        `Driver: ${name}\nDate: ${date}\nTrips: ${trips}\nEarnings: ₹${earnings}\nLogin: ${loginTime}\nLogout: ${logoutTime}`
+      );
+
+      // ⚡️ Later: Save this to database instead of alert
+    }
+  </script>
+</body>
+</html>
